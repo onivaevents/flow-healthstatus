@@ -56,8 +56,10 @@ class HealthStatusController extends ActionController
             }
         });
 
-        $testRunner->run();
-        $taskRunner->run();
+        $testResult = $testRunner->run();
+        if (!$testResult->hasErrors()) {
+            $taskRunner->run();
+        }
 
         if (count($errors) > 0) {
             $this->response->setStatusCode(500);
